@@ -148,7 +148,7 @@ graph TD
 ```mermaid
 erDiagram
     USERS ||--o{ HABITS : creates
-    USERS ||--o{ NOTIFICATIONS : receives
+    NOTIFICATIONS ||--o{ USERS : receives
     HABITS ||--o{ NOTIFICATIONS : generates
 
     USERS {
