@@ -1,149 +1,148 @@
-# Ritmo Giornaliero Application - Architecture and Requirements
+# Applicazione Ritmo Giornaliero - Architettura e Requisiti
 
-## 1. Basic Architecture
+## 1. Architettura di Base
 
-### Front-end Architecture
+### Architettura Front-end
 
-- **Framework**: React with Vite
-- **UI Library**: Bootstrap and react-bootstrap
-  - Advantages: Responsive design, extensive component library, customizable
+- **Framework**: React con Vite
+- **Libreria UI**: Bootstrap e react-bootstrap
+  - Vantaggi: Design responsivo, ampia libreria di componenti, personalizzabile
 - **Routing**: react-router-dom
-  - Advantages: Declarative routing, easy nested routing
-- **State Management**: Redux
-  - Advantages: Centralized state management, predictable state updates
-- **Authentication**: Clerk
-  - Advantages: Easy integration, supports multiple auth methods including Google
+  - Vantaggi: Routing dichiarativo, facile routing nidificato
+- **Gestione dello Stato**: Redux
+  - Vantaggi: Gestione centralizzata dello stato, aggiornamenti dello stato prevedibili
+- **Autenticazione**: Clerk
+  - Vantaggi: Facile integrazione, supporta diversi metodi di autenticazione inclusi Google
 - **Deployment**: Vercel
-  - Advantages: Easy deployment, automatic CI/CD, good performance
+  - Vantaggi: Facile deployment, CI/CD automatico, buone prestazioni
 
-### Back-end Architecture
+### Architettura Back-end
 
 - **Framework**: Spring Boot (Java)
-  - Advantages: Robust, scalable, extensive ecosystem
+  - Vantaggi: Robusto, scalabile, ampio ecosistema
 - **Database**: PostgreSQL
-  - Advantages: Relational structure suits the data model, good performance, open-source
-- **API Security**: JWT (JSON Web Tokens)
-  - Advantages: Stateless authentication, scalable
+  - Vantaggi: Struttura relazionale adatta al modello di dati, buone prestazioni, open-source
+- **Sicurezza API**: JWT (JSON Web Tokens)
+  - Vantaggi: Autenticazione stateless, scalabile
 
-### System Architecture Diagram
+### Diagramma dell'Architettura di Sistema
 
 ```mermaid
 graph TD
-    A[User] -->|Interacts with| B[Front-end React App]
-    B -->|API Requests| C[Spring Boot Backend]
-    C -->|Queries| D[PostgreSQL Database]
-    C -->|Sends| E[Email Notifications]
-    C -->|Pushes| F[Browser Notifications]
-    B -->|Authenticates| G[Clerk Auth Service]
+    A[Utente] -->|Interagisce con| B[App React Front-end]
+    B -->|Richieste API| C[Backend Spring Boot]
+    C -->|Query| D[Database PostgreSQL]
+    C -->|Invia| E[Notifiche Email]
+    C -->|Invia| F[Notifiche Browser]
+    B -->|Autentica| G[Servizio Auth Clerk]
 ```
 
-## 2. Product Requirements
+## 2. Requisiti del Prodotto
 
-### Functional Requirements
+### Requisiti Funzionali
 
-1. User Authentication
-   - Sign up using email or Google account
-   - Sign in to access protected sections
-   - Sign out functionality
+1. Autenticazione Utente
+   - Registrazione tramite email o account Google
+   - Accesso per sezioni protette
+   - Funzionalità di logout
 
-2. Habit Management
-   - Create new habits with name, frequency, and reminders
-   - Edit existing habits
-   - Delete habits
-   - Mark habits as completed
-   - Sort and hide completed habits
+2. Gestione delle Abitudini
+   - Creare nuove abitudini con nome, frequenza e promemoria
+   - Modificare abitudini esistenti
+   - Eliminare abitudini
+   - Segnare abitudini come completate
+   - Ordinare e nascondere abitudini completate
 
-3. Routine Scheduling
-   - Set recurring routines (daily, weekly, specific days)
-   - Involve other users in routines
+3. Pianificazione delle Routine
+   - Impostare routine ricorrenti (giornaliere, settimanali, giorni specifici)
+   - Coinvolgere altri utenti nelle routine
 
-4. Notification System
-   - Send periodic notifications based on defined routines
-   - Browser notifications for activity tracking
-   - Email notifications for involved users
+4. Sistema di Notifiche
+   - Inviare notifiche periodiche basate sulle routine definite
+   - Notifiche del browser per il monitoraggio delle attività
+   - Notifiche email per gli utenti coinvolti
 
-5. Progress Tracking
-   - Track completion of individual activities
-   - Display progress graphs (daily, weekly, monthly)
+5. Monitoraggio dei Progressi
+   - Monitorare il completamento delle singole attività
+   - Visualizzare grafici dei progressi (giornalieri, settimanali, mensili)
 
-6. Reporting
-   - Generate reports on habit follow-up (daily, weekly, monthly)
+6. Reportistica
+   - Generare report sul seguito delle abitudini (giornalieri, settimanali, mensili)
 
-7. User Interface
-   - Implement dark mode
-   - Support multiple languages
+7. Interfaccia Utente
+   - Implementare la modalità scura
+   - Supportare più lingue
 
-### Non-Functional Requirements
+### Requisiti Non Funzionali
 
-1. Performance
-   - Page load time < 2 seconds
-   - API response time < 200ms for 95% of requests
+1. Prestazioni
+   - Tempo di caricamento della pagina < 2 secondi
+   - Tempo di risposta dell'API < 200ms per il 95% delle richieste
 
-2. Scalability
-   - Support up to 100,000 concurrent users
-   - Horizontal scaling capability for both front-end and back-end
+2. Scalabilità
+   - Supportare fino a 100.000 utenti simultanei
+   - Capacità di scalabilità orizzontale sia per il front-end che per il back-end
 
-3. Security
-   - Implement HTTPS for all communications
-   - Use JWT for secure API authentication
-   - Encrypt sensitive user data in the database
-   - Implement rate limiting to prevent abuse
+3. Sicurezza
+   - Implementare HTTPS per tutte le comunicazioni
+   - Utilizzare JWT per l'autenticazione sicura dell'API
+   - Crittografare i dati sensibili degli utenti nel database
+   - Implementare il rate limiting per prevenire abusi
 
-4. Maintainability
-   - Follow clean code principles and best practices
-   - Implement comprehensive unit and integration tests
-   - Use Git for version control with a clear branching strategy
-   - Document API endpoints and major components
+4. Manutenibilità
+   - Seguire i principi del clean code e le best practice
+   - Implementare test unitari e di integrazione completi
+   - Utilizzare Git per il controllo di versione con una chiara strategia di branching
+   - Documentare gli endpoint dell'API e i componenti principali
+## 3. Requisiti dei Dati
 
-## 3. Data Requirements
+### Creazione dei Dati
 
-### Data Creation
+1. Tabella Utenti
+   - Campi: id, username, email, hashed_password, created_at, updated_at
 
-1. Users Table
-   - Fields: id, username, email, hashed_password, created_at, updated_at
+2. Tabella Abitudini
+   - Campi: id, user_id (FK), name, frequency, reminder_time, created_at, updated_at
 
-2. Habits Table
-   - Fields: id, user_id (FK), name, frequency, reminder_time, created_at, updated_at
+3. Tabella Log delle Abitudini
+   - Campi: id, habit_id (FK), completed_at
 
-3. Habit Logs Table
-   - Fields: id, habit_id (FK), completed_at
+4. Tabella Notifiche
+   - Campi: id, user_id (FK), habit_id (FK), message, scheduled_at, sent_at
 
-4. Notifications Table
-   - Fields: id, user_id (FK), habit_id (FK), message, scheduled_at, sent_at
+### Modifica dei Dati
 
-### Data Edition
+1. Utenti
+   - Consentire aggiornamenti a username, email e password
+   - Tracciare l'ultimo tempo di aggiornamento
 
-1. Users
-   - Allow updates to username, email, and password
-   - Track last update time
+2. Abitudini
+   - Consentire aggiornamenti a name, frequency e reminder_time
+   - Tracciare l'ultimo tempo di aggiornamento
 
-2. Habits
-   - Allow updates to name, frequency, and reminder time
-   - Track last update time
+3. Log delle Abitudini
+   - Consentire l'aggiornamento dello stato di completamento e del tempo
 
-3. Habit Logs
-   - Allow updating completion status and time
+4. Notifiche
+   - Consentire l'aggiornamento del tempo programmato e del messaggio
 
-4. Notifications
-   - Allow updating scheduled time and message
+### Eliminazione dei Dati
 
-### Data Deletion
+1. Utenti
+   - Implementare la cancellazione soft per mantenere l'integrità referenziale
+   - Opzione di cancellazione definitiva con eliminazione a cascata dei dati associati
 
-1. Users
-   - Implement soft delete to maintain referential integrity
-   - Hard delete option with cascading delete of associated data
+2. Abitudini
+   - Consentire la cancellazione individuale delle abitudini
+   - Eliminazione a cascata dei log delle abitudini e delle notifiche associate
 
-2. Habits
-   - Allow individual habit deletion
-   - Cascade delete associated habit logs and notifications
+3. Log delle Abitudini
+   - Consentire la cancellazione delle singole voci di log
 
-3. Habit Logs
-   - Allow deletion of individual log entries
+4. Notifiche
+   - Consentire la cancellazione delle notifiche inviate dopo un certo periodo
 
-4. Notifications
-   - Allow deletion of sent notifications after a certain period
-
-### Data Model Diagram
+### Diagramma del Modello dei Dati
 
 ```mermaid
 erDiagram
@@ -180,4 +179,4 @@ erDiagram
     }
 ```
 
-This comprehensive breakdown covers the basic architecture, product requirements, and data requirements for your habit tracking application. The architecture leverages the technologies you've specified, and the requirements are tailored to meet the project's needs while considering performance, scalability, security, and maintainability.
+Questa suddivisione completa copre l'architettura di base, i requisiti del prodotto e i requisiti dei dati per la tua applicazione di monitoraggio delle abitudini. L'architettura sfrutta le tecnologie specificate e i requisiti sono adattati per soddisfare le esigenze del progetto, considerando prestazioni, scalabilità, sicurezza e manutenibilità.
