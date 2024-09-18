@@ -1,4 +1,4 @@
-# Habit Tracker Application - Architecture and Requirements
+# Ritmo Giornaliero Application - Architecture and Requirements
 
 ## 1. Basic Architecture
 
