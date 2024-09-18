@@ -152,7 +152,7 @@ erDiagram
     HABITS ||--o{ NOTIFICATIONS : generates
 
     USERS {
-        int id PK
+        int id
         string name
         string email
         datetime created_at
@@ -160,8 +160,8 @@ erDiagram
     }
 
     HABITS {
-        int id PK
-        int user_id FK
+        int id
+        int user_id
         string name
         enum frequency
         bool reminder
@@ -172,9 +172,9 @@ erDiagram
 
 
     NOTIFICATIONS {
-        int id PK
-        int user_id FK
-        int habit_id FK
+        int id
+        int user_id
+        int habit_id
         string message
         datetime scheduled_at
         datetime sent_at
