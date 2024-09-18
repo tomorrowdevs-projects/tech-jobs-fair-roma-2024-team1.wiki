@@ -149,14 +149,15 @@ graph TD
 erDiagram
     USERS ||--o{ HABITS : creates
     USERS ||--o{ NOTIFICATIONS : receives
-    HABITS ||--o{ HABIT_LOGS : tracks
     HABITS ||--o{ NOTIFICATIONS : generates
 
     USERS {
         int id PK
-        string username
+        string name
         string email
-        string hashed_password
+        enum frequency
+        bool reminder
+        bool completed
         datetime created_at
         datetime updated_at
     }
@@ -171,11 +172,6 @@ erDiagram
         datetime updated_at
     }
 
-    HABIT_LOGS {
-        int id PK
-        int habit_id FK
-        datetime completed_at
-    }
 
     NOTIFICATIONS {
         int id PK
