@@ -112,34 +112,34 @@ graph TD
 
 ### Modifica dei Dati
 
-1. Utenti
+1. Tabella Users
    - Consentire aggiornamenti a username, email e password
    - Tracciare l'ultimo tempo di aggiornamento
 
-2. Abitudini
+2. Tabella Habits
    - Consentire aggiornamenti a name, frequency e reminder_time
    - Tracciare l'ultimo tempo di aggiornamento
 
-3. Log delle Abitudini
+3. Tabella Habits Logs
    - Consentire l'aggiornamento dello stato di completamento e del tempo
 
-4. Notifiche
+4. Tabella Notifications
    - Consentire l'aggiornamento del tempo programmato e del messaggio
 
 ### Eliminazione dei Dati
 
-1. Utenti
+1. Tabella Users
    - Implementare la cancellazione soft per mantenere l'integrità referenziale
    - Opzione di cancellazione definitiva con eliminazione a cascata dei dati associati
 
-2. Abitudini
+2. Tabella Habits
    - Consentire la cancellazione individuale delle abitudini
    - Eliminazione a cascata dei log delle abitudini e delle notifiche associate
 
-3. Log delle Abitudini
+3. Tabella Habits Logs
    - Consentire la cancellazione delle singole voci di log
 
-4. Notifiche
+4. Tabella Notifications
    - Consentire la cancellazione delle notifiche inviate dopo un certo periodo
 
 ### Diagramma del Modello dei Dati
