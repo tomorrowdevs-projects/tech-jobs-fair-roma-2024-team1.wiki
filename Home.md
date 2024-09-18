@@ -155,9 +155,6 @@ erDiagram
         int id PK
         string name
         string email
-        enum frequency
-        bool reminder
-        bool completed
         datetime created_at
         datetime updated_at
     }
@@ -166,8 +163,9 @@ erDiagram
         int id PK
         int user_id FK
         string name
-        string frequency
-        time reminder_time
+        enum frequency
+        bool reminder
+        bool completed
         datetime created_at
         datetime updated_at
     }
