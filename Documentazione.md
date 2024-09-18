@@ -8,7 +8,7 @@
 - **Libreria UI**: Bootstrap e react-bootstrap
   - Vantaggi: Design responsivo, ampia libreria di componenti, personalizzabile
 - **Routing**: react-router-dom
-  - Vantaggi: Routing dichiarativo, facile routing nidificato
+  - Vantaggi: Routing dichiarativo, semplice routing nidificato
 - **Gestione dello Stato**: Redux
   - Vantaggi: Gestione centralizzata dello stato, aggiornamenti dello stato prevedibili
 - **Autenticazione**: Clerk
